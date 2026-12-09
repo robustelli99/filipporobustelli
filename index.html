@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filippo Robustelli</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una sola colonna di testo, menu a lato su schermi larghi, in testa sul telefono */
+:root{
+  --bg:#eef0ee; --fg:#1f2624; --muted:#5d6864; --rule:#cdd3cf; --accent:#2f5d8a;
+  --body:"Literata",Georgia,serif; --meta:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2123;--fg:#d8dedb;--muted:#919d9a;--rule:#333d40;--accent:#8fbbe6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b2123;--fg:#d8dedb;--muted:#919d9a;--rule:#333d40;--accent:#8fbbe6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 var(--body);padding-block:48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{display:grid;grid-template-columns:150px minmax(0,34rem);gap:56px;justify-content:center}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{text-align:right;font:13px/2 var(--meta)}
+.name{font:600 1.7rem/1.2 var(--body);color:var(--fg);text-decoration:none}
+nav{margin-top:16px}
+nav{display:flex;flex-direction:column}
+nav a{text-decoration:none}
+nav a:hover,nav a[aria-current]{text-decoration:underline}
+main{min-width:0;overflow-wrap:break-word}
+article{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--rule)}
+article:last-of-type{border:0}
+time{display:block;font:12px var(--meta);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:1.4rem;line-height:1.3;margin:6px 0 14px;text-wrap:balance}
+h2 a{color:var(--fg);text-decoration:none}
+h2 a:hover{color:var(--accent)}
+p{margin:0 0 1em}
+blockquote{margin:0 0 1em;padding-left:20px;color:var(--muted);font-style:italic}
+@media (max-width:640px){
+  body{padding-block:24px}
+  .page{grid-template-columns:minmax(0,1fr);gap:32px}
+  header{text-align:left;border-bottom:1px solid var(--rule);padding-bottom:12px}
+  nav{flex-direction:row;gap:20px;margin-top:8px}
+}
+html{color-scheme:light}
+@media (prefers-color-scheme:dark){html{color-scheme:dark}}
+body{margin:0}
+</style>
+
+</head>
+<body>
+<div class="page">
+<header>
+  <a class="name" href="#home">Filippo Robustelli</a>
+  <nav>
+    <a href="#home">Blog</a>
+    <a href="#info">Info</a>
+  </nav>
+</header>
+
+<main>
+  <article id="perche-un-blog">
+    <time datetime="2026-12-08">8 dicembre 2026 · esempio</time>
+    <h2><a href="#perche-un-blog">Perché aprire un blog</a></h2>
+    <p>Questo è un testo di esempio. Un blog è un posto in cui un pensiero può restare abbastanza a lungo da diventare un ragionamento.</p>
+    <p>Niente algoritmi e niente contatori: solo testi, in ordine di data.</p>
+  </article>
+  <article id="scrivere-per-capire">
+    <time datetime="2026-12-05">5 dicembre 2026 · esempio</time>
+    <h2><a href="#scrivere-per-capire">Scrivere per capire</a></h2>
+    <p>Anche questo è un esempio, utile per vedere come appare una citazione.</p>
+    <blockquote>Se non riesco a spiegarlo per iscritto, probabilmente non l’ho ancora capito.</blockquote>
+    <p>I tuoi articoli prenderanno il posto di questi.</p>
+  </article>
+
+  <section id="v-info" hidden>
+    <h2>Info</h2>
+    <p>Sono Filippo. Amo le canzoni che durano dieci minuti, i futuri improbabili e la fatica volontaria. Qui provo a ragionarci su.</p>
+  </section>
+</main>
+</div>
+
+<script>
+const posts=[...document.querySelectorAll('article')];
+function show(){
+  const h=location.hash.slice(1)||'home', one=posts.some(p=>p.id===h);
+  const page=h==='info';
+  posts.forEach(p=>p.hidden=page||(one&&p.id!==h));
+  document.getElementById('v-info').hidden=h!=='info';
+  document.querySelectorAll('nav a').forEach(a=>{
+    const on=a.hash==='#'+(page?h:'home');
+    on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',show); show();
+</script>
+</body>
+</html>
