@@ -36,6 +36,19 @@ p{margin:0 0 1em}
 footer{grid-column:2;border-top:1px solid var(--rule);padding-top:16px;font:12px/1.7 var(--meta);color:var(--muted)}
 footer p{margin:0}
 blockquote{margin:0 0 1em;padding-left:20px;color:var(--muted);font-style:italic}
+
+/* Scheda album: etichette e valori in colonna, tracklist con durate allineate */
+.scheda{margin:0 0 1.4em;padding:16px 0;border-block:1px solid var(--rule);font:13px/1.7 var(--meta)}
+.scheda dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 20px;margin:0}
+.scheda dt{color:var(--muted)}
+.scheda dd{margin:0}
+.scheda h3{margin:18px 0 6px;font:500 12px var(--meta);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.scheda ol{list-style:none;margin:0;padding:0}
+.scheda li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:0 8px;padding:2px 0}
+.scheda li .n{color:var(--muted)}
+.scheda li .d{font-variant-numeric:tabular-nums;color:var(--muted)}
+.scheda li .sub{display:block;color:var(--muted);font-size:12px}
+.momento{font:13px/1.6 var(--meta);color:var(--muted);margin:0 0 1.4em}
 @media (max-width:640px){
   body{padding-block:24px}
   .page{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -60,6 +73,43 @@ body{margin:0}
 </header>
 
 <main>
+  <article id="in-the-court-of-the-crimson-king">
+    <time datetime="2026-12-09">9 dicembre 2026 · esempio</time>
+    <h2><a href="#in-the-court-of-the-crimson-king">In the Court of the Crimson King</a></h2>
+
+    <div class="scheda">
+      <dl>
+        <dt>Artista</dt><dd>King Crimson</dd>
+        <dt>Titolo</dt><dd>In the Court of the Crimson King (An Observation by King Crimson)</dd>
+        <dt>Uscita</dt><dd>10 ottobre 1969</dd>
+        <dt>Etichetta</dt><dd>Island (Regno Unito), Atlantic (Stati Uniti)</dd>
+        <dt>Registrato</dt><dd>Wessex Sound Studios, Londra, estate 1969</dd>
+        <dt>Produttore</dt><dd>King Crimson</dd>
+        <dt>Genere</dt><dd>Rock progressivo</dd>
+        <dt>Durata</dt><dd>43:54</dd>
+        <dt>Copertina</dt><dd>Barry Godber</dd>
+        <dt>Formazione</dt><dd>Robert Fripp (chitarra), Greg Lake (basso, voce), Ian McDonald (tastiere, mellotron, fiati), Michael Giles (batteria, percussioni), Peter Sinfield (testi)</dd>
+      </dl>
+      <h3>Lato A</h3>
+      <ol>
+        <li><span class="n">1</span><span>21st Century Schizoid Man <span class="sub">including Mirrors</span></span><span class="d">7:24</span></li>
+        <li><span class="n">2</span><span>I Talk to the Wind</span><span class="d">6:05</span></li>
+        <li><span class="n">3</span><span>Epitaph <span class="sub">including March for No Reason and Tomorrow and Tomorrow</span></span><span class="d">8:49</span></li>
+      </ol>
+      <h3>Lato B</h3>
+      <ol>
+        <li><span class="n">4</span><span>Moonchild <span class="sub">including The Dream and The Illusion</span></span><span class="d">12:13</span></li>
+        <li><span class="n">5</span><span>The Court of the Crimson King <span class="sub">including The Return of the Fire Witch and The Dance of the Puppets</span></span><span class="d">9:23</span></li>
+      </ol>
+    </div>
+
+    <p class="momento">Ascolto: una sera d’inverno, in cuffia, da streaming. (Testo di esempio.)</p>
+
+    <p>Questo è un testo di esempio, per vedere come appare una recensione con la sua scheda. Si comincia con un riff storto e pesante, e per un attimo sembra che l’album voglia dirti subito dove sta andando.</p>
+    <p>Poi arriva <em>I Talk to the Wind</em> e cambia tutto: flauto, voce quasi sussurrata, nessuna fretta. È il disco che passa da un estremo all’altro senza spiegarsi, e per questo resta addosso.</p>
+    <blockquote>Cinque brani, quarantaquattro minuti, nessuno uguale all’altro.</blockquote>
+    <p>Il tuo testo prenderà il posto di questo, e la scheda si adatta all’album che sceglierai.</p>
+  </article>
   <article id="perche-un-blog">
     <time datetime="2026-12-08">8 dicembre 2026 · esempio</time>
     <h2><a href="#perche-un-blog">Perché aprire un blog</a></h2>
